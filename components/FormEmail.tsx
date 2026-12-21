@@ -103,33 +103,33 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
     );
   }
 
+  const kolom = gelap
+    ? "bg-white/10 text-white ring-1 ring-white/20 placeholder:text-white/50 focus:ring-2 focus:ring-white/60"
+    : "bg-krem/70 text-tinta ring-1 ring-tinta/10 placeholder:text-tinta/40 focus:bg-white focus:ring-2 focus:ring-rose-500";
+
   return (
     <form onSubmit={kirim} noValidate className="w-full">
-      <label htmlFor={`${idForm}-nama`} className="sr-only">
-        Nama panggilanmu
-      </label>
-      <input
-        id={`${idForm}-nama`}
-        type="text"
-        autoComplete="given-name"
-        maxLength={60}
-        placeholder="Nama panggilanmu"
-        value={nama}
-        onChange={(e) => setNama(e.target.value)}
-        className={`mb-2 h-12 w-full rounded-full px-5 text-base outline-none ${
-          gelap
-            ? "bg-white/10 text-white ring-1 ring-white/20 placeholder:text-white/50"
-            : "bg-white text-tinta shadow-[0_12px_40px_-14px_rgba(122,53,82,0.35)] ring-1 ring-tinta/5 placeholder:text-tinta/40"
-        }`}
-      />
-      <label htmlFor={idForm} className="sr-only">
-        Emailmu
-      </label>
       <div
-        className={`flex flex-col gap-2 rounded-[22px] p-2 sm:flex-row sm:rounded-full ${
-          gelap ? "bg-white/10 ring-1 ring-white/20" : "bg-white shadow-[0_12px_40px_-14px_rgba(122,53,82,0.35)] ring-1 ring-tinta/5"
+        className={`rounded-3xl p-4 text-left sm:p-5 ${
+          gelap ? "bg-white/10 ring-1 ring-white/20" : "bg-white shadow-[0_24px_60px_-24px_rgba(122,53,82,0.4)] ring-1 ring-tinta/5"
         }`}
       >
+        <label htmlFor={`${idForm}-nama`} className="sr-only">
+          Nama panggilanmu
+        </label>
+        <input
+          id={`${idForm}-nama`}
+          type="text"
+          autoComplete="given-name"
+          maxLength={60}
+          placeholder="Nama panggilanmu"
+          value={nama}
+          onChange={(e) => setNama(e.target.value)}
+          className={`h-13 w-full rounded-2xl px-4 text-base outline-none transition ${kolom}`}
+        />
+        <label htmlFor={idForm} className="sr-only">
+          Emailmu
+        </label>
         <input
           id={idForm}
           type="email"
@@ -138,30 +138,35 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
           placeholder="Tulis emailmu"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className={`h-12 min-w-0 flex-1 rounded-full bg-transparent px-5 text-base outline-none ${
-            gelap ? "text-white placeholder:text-white/50" : "text-tinta placeholder:text-tinta/40"
-          }`}
+          className={`mt-2.5 h-13 w-full rounded-2xl px-4 text-base outline-none transition ${kolom}`}
         />
+        <input ref={madu} type="text" name="situs" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] size-px overflow-hidden" />
+        <label className={`mt-3.5 flex cursor-pointer items-start gap-2.5 text-[13px] leading-snug ${gelap ? "text-white/70" : "text-tinta/60"}`}>
+          <input
+            type="checkbox"
+            checked={setuju}
+            onChange={(e) => setSetuju(e.target.checked)}
+            className="mt-0.5 size-4 shrink-0 accent-rose-500"
+          />
+          <span>{teksSetuju}</span>
+        </label>
         <button
           type="submit"
           disabled={status === "kirim"}
-          className={`h-12 shrink-0 rounded-full px-6 font-bold transition disabled:opacity-60 ${
-            gelap ? "bg-white text-plum hover:bg-blush" : "bg-rose-500 text-white hover:bg-rose"
+          className={`group mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-2xl text-base font-bold transition active:scale-[0.99] disabled:opacity-60 ${
+            gelap
+              ? "bg-white text-plum hover:bg-blush"
+              : "bg-rose-500 text-white shadow-[0_14px_30px_-10px_rgba(205,105,114,0.8)] hover:bg-rose"
           }`}
         >
           {status === "kirim" ? "Sebentar…" : tombol}
+          {status !== "kirim" && (
+            <svg viewBox="0 0 24 24" className="size-5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M5 12h14m0 0l-5-5m5 5l-5 5" />
+            </svg>
+          )}
         </button>
       </div>
-      <input ref={madu} type="text" name="situs" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] size-px overflow-hidden" />
-      <label className={`mt-3 flex cursor-pointer items-start gap-2.5 px-2 text-left text-[13px] leading-snug ${gelap ? "text-white/70" : "text-tinta/60"}`}>
-        <input
-          type="checkbox"
-          checked={setuju}
-          onChange={(e) => setSetuju(e.target.checked)}
-          className="mt-0.5 size-4 shrink-0 accent-rose-500"
-        />
-        <span>{teksSetuju}</span>
-      </label>
       <p role="alert" className={`mt-2 min-h-5 px-2 text-left text-sm font-semibold ${gelap ? "text-blush" : "text-[#b23a3a]"}`}>
         {salah}
       </p>

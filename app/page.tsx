@@ -106,7 +106,7 @@ export default function Beranda() {
             <a href="#isi" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-tinta/70 hover:text-tinta md:block">Isi PDF</a>
             <a href="#aplikasi" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-tinta/70 hover:text-tinta md:block">Versi aplikasi</a>
             <a href="#tanya" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-tinta/70 hover:text-tinta md:block">Tanya</a>
-            <a href="#mulai" className="rounded-full bg-tinta px-4 py-2.5 text-sm font-bold text-white transition hover:bg-plum sm:px-5">PDF gratis</a>
+            <a href="#mulai" className="rounded-full bg-tinta px-4 py-2.5 text-sm font-bold text-white transition hover:bg-plum sm:px-5">Ambil jurnalmu</a>
           </nav>
         </div>
       </header>
@@ -114,21 +114,22 @@ export default function Beranda() {
       <main>
         {/* ---------- HERO ---------- */}
         <section id="mulai" className="relative overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 size-[560px] rounded-full bg-blush/70 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-40 size-[520px] rounded-full bg-mauve/25 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-[520px] rounded-full bg-blush/80 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-32 size-[460px] rounded-full bg-mauve/25 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose/20 to-transparent" />
 
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-10 sm:gap-14 sm:px-8 sm:pb-20 sm:pt-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pb-28 lg:pt-20">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-28 lg:pt-20">
             <div className="text-center lg:text-left">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[13px] font-semibold text-plum shadow-sm ring-1 ring-tinta/5">
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-[13px] font-semibold text-plum shadow-sm ring-1 ring-tinta/5 backdrop-blur">
                 <span className="flex -space-x-1" aria-hidden>
                   {WARNA.slice(0, 4).map((w) => (
                     <span key={w.nama} className="block size-3 rounded-full ring-2 ring-white" style={{ background: w.warna }} />
                   ))}
                 </span>
-                Jurnal perasaan gratis
+                Gratis · 39 halaman · bisa diisi di HP
               </p>
 
-              <h1 className="mx-auto mt-5 max-w-[15ch] text-[34px] font-extrabold leading-[1.06] tracking-[-0.03em] text-tinta min-[400px]:text-[38px] sm:mt-6 sm:text-6xl lg:mx-0 lg:text-[68px]">
+              <h1 className="mx-auto mt-5 max-w-[15ch] text-[36px] font-extrabold leading-[1.05] tracking-[-0.03em] text-tinta min-[400px]:text-[40px] sm:mt-6 sm:text-6xl lg:mx-0 lg:text-[68px]">
                 Udah berapa kali hari ini bilang{" "}
                 <span className="relative whitespace-nowrap text-rose">
                   &quot;aku gapapa&quot;
@@ -140,30 +141,41 @@ export default function Beranda() {
               </h1>
 
               <p className="mx-auto mt-5 max-w-[46ch] text-base leading-relaxed text-tinta/65 sm:mt-6 sm:text-lg lg:mx-0">
-                Jurnal Hela bantu kamu kasih nama ke perasaanmu, cukup 2 menit sehari. Masukin email, PDF-nya langsung bisa diisi di HP.
+                Jurnal Hela bantu kamu kasih nama ke perasaanmu, cukup 2 menit sehari. Isi nama dan emailmu, jurnalnya langsung bisa kamu ambil.
               </p>
 
-              <div className="mx-auto mt-7 max-w-[480px] sm:mt-8 lg:mx-0">
+              <div className="mx-auto mt-7 max-w-[460px] sm:mt-8 lg:mx-0">
                 <FormEmail
                   jenis="pdf"
                   idForm="email-pdf"
-                  tombol="Kirim PDF-nya"
+                  tombol="Ambil jurnalmu, gratis"
                   teksSetuju="Aku setuju Hela ngirim PDF, cerita baru, tips, dan kabar versi aplikasi ke emailku. Bisa berhenti kapan aja."
                 />
               </div>
 
-              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-tinta/55 sm:gap-x-6 sm:text-[13px] lg:justify-start">
-                <span>39 halaman</span>
-                <span aria-hidden className="size-1 rounded-full bg-tinta/25" />
-                <span>Bisa diisi di HP</span>
-                <span aria-hidden className="size-1 rounded-full bg-tinta/25" />
-                <span>Bisa dicetak A5</span>
-              </div>
+              <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-tinta/60 lg:justify-start">
+                {["Langsung bisa di-download", "Tanpa biaya apa pun", "Bisa dicetak A5"].map((t) => (
+                  <li key={t} className="flex items-center gap-1.5">
+                    <span className="grid size-4 place-items-center rounded-full bg-tenang/25 text-plum">
+                      <Centang />
+                    </span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* tumpukan halaman PDF */}
-            <div className="relative mx-auto w-full max-w-[330px] sm:max-w-[420px] lg:max-w-none">
-              <div className="relative mx-auto aspect-[5/5.2] w-full max-w-[440px]">
+            <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[440px] lg:max-w-none">
+              <div aria-hidden className="absolute inset-x-6 inset-y-8 rounded-[48px] bg-gradient-to-br from-white/80 to-blush/60 blur-2xl" />
+              <div className="relative mx-auto aspect-[5/5.2] w-full max-w-[460px]">
+                <img
+                  src="/gambar/hal-ringkasan.webp"
+                  alt=""
+                  width={640}
+                  height={908}
+                  className="absolute -bottom-2 left-[18%] hidden w-[46%] rotate-[-2deg] rounded-2xl bg-white shadow-[0_30px_60px_-24px_rgba(122,53,82,0.4)] sm:block"
+                />
                 <img
                   src="/gambar/hal-harian.webp"
                   alt=""
@@ -178,7 +190,18 @@ export default function Beranda() {
                   height={908}
                   className="absolute left-0 top-0 w-[62%] -rotate-[5deg] rounded-2xl bg-white shadow-[0_30px_60px_-20px_rgba(122,53,82,0.5)]"
                 />
-                <div className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl bg-white px-3.5 py-2.5 sm:bottom-2 sm:px-4 sm:py-3 shadow-[0_16px_40px_-16px_rgba(122,53,82,0.5)]">
+
+                {/* chip perasaan melayang */}
+                <span className="absolute -right-1 top-2 flex animate-melayang items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold shadow-[0_12px_30px_-12px_rgba(122,53,82,0.5)] sm:right-0">
+                  <span className="size-3 rounded-full" style={{ background: WARNA[1].warna }} />
+                  {WARNA[1].nama}
+                </span>
+                <span className="absolute -left-1 top-[46%] flex animate-melayang items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold shadow-[0_12px_30px_-12px_rgba(122,53,82,0.5)] [animation-delay:-2s] sm:left-0">
+                  <span className="size-3 rounded-full" style={{ background: WARNA[5].warna }} />
+                  {WARNA[5].nama}
+                </span>
+
+                <div className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl bg-white/95 px-3.5 py-2.5 shadow-[0_16px_40px_-16px_rgba(122,53,82,0.5)] backdrop-blur sm:bottom-2 sm:px-4 sm:py-3">
                   <span className="grid size-9 place-items-center rounded-full bg-blush text-sm font-extrabold text-rose">2&apos;</span>
                   <div>
                     <p className="text-sm font-bold leading-tight">2 menit sehari</p>
@@ -256,7 +279,7 @@ export default function Beranda() {
 
             <div className="mt-10 text-center sm:mt-12">
               <a href="#mulai" className="flex w-full items-center justify-center rounded-full sm:inline-flex sm:w-auto bg-rose-500 px-8 py-3.5 font-bold text-white shadow-[0_12px_28px_-10px_rgba(205,105,114,0.8)] transition hover:bg-rose">
-                Ambil PDF gratis
+                Ambil jurnalmu gratis
               </a>
             </div>
           </div>
@@ -340,7 +363,7 @@ export default function Beranda() {
             Kamu nggak harus selalu gapapa.
           </p>
           <a href="#mulai" className="mt-8 flex w-full items-center justify-center rounded-full bg-white px-8 py-3.5 font-bold text-rose transition hover:bg-blush sm:inline-flex sm:w-auto">
-            Ambil PDF gratis
+            Ambil jurnalmu gratis
           </a>
         </div>
         <div className="border-t border-white/15">
