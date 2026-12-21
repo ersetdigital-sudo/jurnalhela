@@ -25,8 +25,10 @@ It is a **demand test**. Two calls to action, each counted separately:
 ## Stack
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4 (`@tailwindcss/postcss`, tokens in `app/globals.css` `@theme`).
-- No backend code. The browser inserts directly into Supabase via its REST API with the public anon/publishable key;
-  Row Level Security only allows INSERT, so the key is safe to expose.
+- One tiny backend route, `app/api/daftar/route.ts`: the form posts there, it inserts into Supabase (anon key, RLS allows INSERT only)
+  and, only for a NEW row, sends the welcome email via Resend (`lib/emailSambutan.ts`). Needs `RESEND_API_KEY` (server-only, never `NEXT_PUBLIC_`)
+  and optionally `EMAIL_DARI`. Sending domain `mail.jurnalhela.my.id` is verified in Resend; DNS lives in Cloudflare.
+  Because of this route the static export (`npm run export`) no longer works; deploy on Vercel.
 - Font: Montserrat variable woff2, loaded with `next/font/local` (`app/fonts/`, OFL licence included).
 - `images.unoptimized = true` and plain `<img>` tags, so the site also works as a static export.
 

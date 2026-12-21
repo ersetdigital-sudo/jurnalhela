@@ -27,11 +27,12 @@ export async function simpanEmail(nama: string, email: string, jenis: Jenis, set
     await new Promise((r) => setTimeout(r, 500));
     return;
   }
-  const res = await fetch(`${URL_SB}/rest/v1/pendaftar`, {
+  // Lewat server sendiri (/api/daftar): dia yang nyimpan ke Supabase dan ngirim email sambutan.
+  // Duplikat dibalas ok:true oleh server, jadi cukup cek res.ok.
+  const res = await fetch("/api/daftar", {
     method: "POST",
-    headers: { apikey: KEY_SB, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify({ nama, email, jenis, sumber: ambilSumber(), setuju_email: setuju }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nama, email, jenis, sumber: ambilSumber(), setuju }),
   });
-  // 409 = email ini udah pernah daftar di tombol yang sama, anggap berhasil
-  if (!res.ok && res.status !== 409) throw new Error(`Gagal nyimpen (${res.status})`);
+  if (!res.ok) throw new Error(`Gagal nyimpen (${res.status})`);
 }
