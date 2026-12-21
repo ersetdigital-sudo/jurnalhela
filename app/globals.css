@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --color-krem: #fdf5ef;
+  --color-tinta: #2e2327;
+  --color-rose: #c45c67;
+  --color-rose-500: #cd6972;
+  --color-blush: #fed0ce;
+  --color-blush-50: #fff3f1;
+  --color-mauve: #c38aa0;
+  --color-plum: #7a3552;
+  --color-malam: #261219;
+
+  --color-senang: #f5c451;
+  --color-tenang: #74c29a;
+  --color-sedih: #7fa2e6;
+  --color-cemas: #b08ed8;
+  --color-kesel: #e5675e;
+  --color-capek: #b2a8a6;
+
+  --animate-geser: geser 40s linear infinite;
+  --animate-melayang: melayang 6s ease-in-out infinite;
+}
+
+@keyframes geser {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes melayang {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { overflow-x: clip; background: var(--color-krem); color: var(--color-tinta); -webkit-font-smoothing: antialiased; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+details > summary::-webkit-details-marker { display: none; }
