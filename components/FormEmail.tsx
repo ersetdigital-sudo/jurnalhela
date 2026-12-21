@@ -43,8 +43,8 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
       setSalah("Email-nya kayaknya belum bener, coba cek lagi ya.");
       return;
     }
-    if (jenis === "waitlist" && !setuju) {
-      setSalah("Centang dulu kotaknya biar kami boleh ngabarin kamu.");
+    if (!setuju) {
+      setSalah("Centang dulu kotaknya ya, biar Hela boleh ngirim kabar ke emailmu.");
       return;
     }
     const bot = (madu.current?.value ?? "") !== "" || Date.now() - mulai.current < 2500;

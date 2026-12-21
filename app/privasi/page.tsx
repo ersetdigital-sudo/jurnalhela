@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privasi · Jurnal Hela" };
+export const metadata: Metadata = {
+  title: "Privasi",
+  description: "Data apa yang disimpan Jurnal Hela, dipakai buat apa, dan cara minta datamu dihapus.",
+  alternates: { canonical: "/privasi" },
+};
 
 const KONTAK = process.env.NEXT_PUBLIC_KONTAK_EMAIL || "";
 
@@ -10,7 +14,7 @@ const BAGIAN: { judul: string; isi: string[] }[] = [
     isi: [
       "Nama panggilan dan alamat email yang kamu tulis.",
       "Kamu daftar buat apa: PDF gratis atau kabar versi aplikasi.",
-      "Kamu centang boleh dikirimin email atau nggak.",
+      "Persetujuanmu buat dikirimin email dari Hela (kotak yang kamu centang waktu daftar).",
       "Dari mana kamu datang (misalnya TikTok atau Instagram), kalau link-nya bawa tanda itu.",
       "Waktu kamu daftar.",
     ],
@@ -18,7 +22,7 @@ const BAGIAN: { judul: string; isi: string[] }[] = [
   {
     judul: "Dipakai buat apa",
     isi: [
-      "Kalau kamu centang: ngirim cerita baru, tips, dan kabar dari Hela.",
+      "Ngirim PDF, cerita baru, tips, dan kabar dari Hela ke emailmu.",
       "Kalau kamu daftar versi aplikasi: ngabarin pas aplikasinya rilis.",
       "Ngitung berapa orang yang tertarik, biar kami tahu perlu bikin versi aplikasinya atau nggak.",
     ],

@@ -11,7 +11,7 @@ A one-page landing site for **Jurnal Hela**, a free 39-page fillable PDF mood jo
 It is a **demand test**. Two calls to action, each counted separately:
 
 1. **Free PDF** (`jenis = "pdf"`): visitor enters email → gets the download button for `/Jurnal-Hela.pdf`.
-   The marketing-consent checkbox is optional.
+   The consent checkbox (OK to email PDF, tips and news) is required; the name field is required too.
 2. **Waitlist for the paid app version** (`jenis = "waitlist"`): email + required consent checkbox.
    The app is only planned; the owner builds it only if the waitlist reaches about **100 signups in a month**.
    No price is shown anywhere on purpose (price not decided). Do not add one.

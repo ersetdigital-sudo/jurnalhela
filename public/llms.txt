@@ -1,0 +1,14 @@
+# Jurnal Hela
+
+> Jurnal perasaan berformat PDF, gratis, buat perempuan Indonesia yang sering bilang "aku gapapa" padahal lagi capek. 39 halaman, dipakai 2 menit sehari selama 31 hari, bisa diisi di HP atau dicetak ukuran A5. Bahasa Indonesia.
+
+Jurnal Hela dibuat oleh akun @jurnalhela. Cara pakainya: pilih satu dari 6 warna perasaan hari ini, lengkapi satu kalimat ("Hari ini aku bilang gapapa padahal..."), lalu catat satu hal kecil buat istirahat. Di akhir bulan, halaman ringkasan menunjukkan pola perasaan dalam warna.
+
+Dasar idenya: memberi nama pada perasaan (affect labeling) terbukti menurunkan aktivitas amigdala (Lieberman dkk., 2007, Psychological Science). Jurnal ini alat bantu harian, bukan pengganti psikolog atau tenaga kesehatan.
+
+PDF-nya gratis. Pengunjung mengisi nama panggilan dan email di halaman utama, lalu tombol unduh langsung muncul. Versi aplikasi baru direncanakan, belum ada tanggal rilis dan belum ada harga.
+
+## Halaman
+
+- [Beranda: PDF gratis, isi jurnal, tanya-jawab](https://jurnalhela.my.id/): penjelasan lengkap, cara pakai, dan formulir untuk mengambil PDF.
+- [Privasi](https://jurnalhela.my.id/privasi): data apa yang disimpan, dipakai buat apa, dan cara minta data dihapus.

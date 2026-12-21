@@ -1,7 +1,9 @@
 import FormEmail from "@/components/FormEmail";
 import PilihWarna from "@/components/PilihWarna";
 import MockupHP from "@/components/MockupHP";
+import RapikanUrl from "@/components/RapikanUrl";
 import { WARNA } from "@/lib/warna";
+import { URL_SITUS } from "@/lib/situs";
 
 const LANGKAH = [
   { judul: "Pilih warna hari ini", isi: "Satu, atau dua kalau perasaannya campur." },
@@ -27,11 +29,57 @@ const FITUR = [
 
 const TANYA = [
   { t: "Beneran gratis?", j: "Iya. Masukin email, PDF-nya langsung bisa di-download. Nggak ada biaya apa pun." },
-  { t: "Emailku dipakai buat apa?", j: "Cuma buat ngirim kabar dari Hela kalau kamu centang, atau kabar versi aplikasi kalau kamu daftar. Nggak dijual ke siapa pun, dan bisa minta dihapus kapan aja." },
+  { t: "Emailku dipakai buat apa?", j: "Cuma buat ngirim PDF, cerita baru, tips, dan kabar versi aplikasi dari Hela, sesuai yang kamu setujui waktu daftar. Nggak dijual ke siapa pun, dan bisa minta dihapus kapan aja." },
   { t: "Bisa diisi langsung di HP?", j: "Bisa. Buka pakai Adobe Acrobat Reader (gratis) atau app Files di iPhone, terus ketuk kolomnya. Mau dicetak juga bisa, ukurannya A5." },
   { t: "Ini pengganti psikolog?", j: "Bukan. Jurnal ini alat bantu harian, bukan pengganti psikolog atau tenaga kesehatan. Kalau perasaan berat terus berminggu-minggu, atau muncul pikiran buat nyakitin diri sendiri, cerita ke orang yang kamu percaya dan cari bantuan profesional, misalnya psikolog atau puskesmas terdekat." },
   { t: "Kapan versi aplikasinya rilis?", j: "Belum ada tanggalnya. Daftar di bagian versi aplikasi, nanti kamu yang dikabarin duluan." },
 ];
+
+// Data terstruktur buat Google dan mesin jawaban AI (ChatGPT, Gemini, Perplexity, dll).
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${URL_SITUS}/#org`,
+      name: "Jurnal Hela",
+      alternateName: "Hela",
+      url: URL_SITUS,
+      logo: `${URL_SITUS}/gambar/ikon-512.png`,
+      areaServed: { "@type": "Country", name: "Indonesia" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${URL_SITUS}/#web`,
+      url: URL_SITUS,
+      name: "Jurnal Hela",
+      inLanguage: "id-ID",
+      publisher: { "@id": `${URL_SITUS}/#org` },
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": `${URL_SITUS}/#pdf`,
+      name: "Jurnal Hela: jurnal perasaan 31 hari (PDF gratis)",
+      description:
+        'Jurnal perasaan berformat PDF isi 39 halaman buat perempuan Indonesia yang sering bilang "aku gapapa" padahal lagi capek. Dipakai 2 menit sehari: pilih satu dari 6 warna perasaan, lengkapi satu kalimat, dan catat satu hal buat istirahat.',
+      url: URL_SITUS,
+      encodingFormat: "application/pdf",
+      numberOfPages: 39,
+      inLanguage: "id-ID",
+      isAccessibleForFree: true,
+      audience: { "@type": "PeopleAudience", suggestedGender: "female", geographicArea: { "@type": "Country", name: "Indonesia" } },
+      author: { "@id": `${URL_SITUS}/#org` },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: TANYA.map((q) => ({
+        "@type": "Question",
+        name: q.t,
+        acceptedAnswer: { "@type": "Answer", text: q.j },
+      })),
+    },
+  ],
+};
 
 const KATA = WARNA.flatMap((w) => w.kata.map((k) => ({ k, warna: w.warna })));
 
@@ -46,6 +94,8 @@ function Centang() {
 export default function Beranda() {
   return (
     <>
+      <RapikanUrl />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
       {/* ---------- NAV ---------- */}
       <header className="sticky top-0 z-40 border-b border-tinta/5 bg-krem/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
@@ -98,7 +148,7 @@ export default function Beranda() {
                   jenis="pdf"
                   idForm="email-pdf"
                   tombol="Kirim PDF-nya"
-                  teksSetuju="Boleh kirimin aku email dari Hela (cerita baru, tips, kabar versi aplikasi). Bisa berhenti kapan aja."
+                  teksSetuju="Aku setuju Hela ngirim PDF, cerita baru, tips, dan kabar versi aplikasi ke emailku. Bisa berhenti kapan aja."
                 />
               </div>
 
