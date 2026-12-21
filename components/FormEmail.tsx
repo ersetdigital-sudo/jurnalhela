@@ -13,6 +13,7 @@ type Props = {
 };
 
 export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "terang" }: Props) {
+  const [nama, setNama] = useState("");
   const [email, setEmail] = useState("");
   const [setuju, setSetuju] = useState(false);
   const [status, setStatus] = useState<"diam" | "kirim" | "beres">("diam");
@@ -32,6 +33,11 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
   async function kirim(e: React.FormEvent) {
     e.preventDefault();
     setSalah("");
+    const namaBersih = nama.trim().replace(/\s+/g, " ");
+    if (!namaBersih || namaBersih.length > 60) {
+      setSalah("Tulis nama panggilanmu dulu ya (maksimal 60 huruf).");
+      return;
+    }
     const bersih = email.trim().toLowerCase();
     if (!POLA_EMAIL.test(bersih) || bersih.length > 254) {
       setSalah("Email-nya kayaknya belum bener, coba cek lagi ya.");
@@ -44,7 +50,7 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
     const bot = (madu.current?.value ?? "") !== "" || Date.now() - mulai.current < 2500;
     setStatus("kirim");
     try {
-      if (!bot) await simpanEmail(bersih, jenis, setuju);
+      if (!bot) await simpanEmail(namaBersih, bersih, jenis, setuju);
       setStatus("beres");
     } catch {
       if (jenis === "pdf") {
@@ -99,6 +105,23 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
 
   return (
     <form onSubmit={kirim} noValidate className="w-full">
+      <label htmlFor={`${idForm}-nama`} className="sr-only">
+        Nama panggilanmu
+      </label>
+      <input
+        id={`${idForm}-nama`}
+        type="text"
+        autoComplete="given-name"
+        maxLength={60}
+        placeholder="Nama panggilanmu"
+        value={nama}
+        onChange={(e) => setNama(e.target.value)}
+        className={`mb-2 h-12 w-full rounded-full px-5 text-base outline-none ${
+          gelap
+            ? "bg-white/10 text-white ring-1 ring-white/20 placeholder:text-white/50"
+            : "bg-white text-tinta shadow-[0_12px_40px_-14px_rgba(122,53,82,0.35)] ring-1 ring-tinta/5 placeholder:text-tinta/40"
+        }`}
+      />
       <label htmlFor={idForm} className="sr-only">
         Emailmu
       </label>

@@ -8,7 +8,7 @@ const BAGIAN: { judul: string; isi: string[] }[] = [
   {
     judul: "Yang kami simpan",
     isi: [
-      "Alamat email yang kamu tulis.",
+      "Nama panggilan dan alamat email yang kamu tulis.",
       "Kamu daftar buat apa: PDF gratis atau kabar versi aplikasi.",
       "Kamu centang boleh dikirimin email atau nggak.",
       "Dari mana kamu datang (misalnya TikTok atau Instagram), kalau link-nya bawa tanda itu.",

@@ -22,7 +22,7 @@ export function ambilSumber(): string {
   return s || "langsung";
 }
 
-export async function simpanEmail(email: string, jenis: Jenis, setuju: boolean): Promise<void> {
+export async function simpanEmail(nama: string, email: string, jenis: Jenis, setuju: boolean): Promise<void> {
   if (modePratinjau) {
     await new Promise((r) => setTimeout(r, 500));
     return;
@@ -30,7 +30,7 @@ export async function simpanEmail(email: string, jenis: Jenis, setuju: boolean):
   const res = await fetch(`${URL_SB}/rest/v1/pendaftar`, {
     method: "POST",
     headers: { apikey: KEY_SB, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify({ email, jenis, sumber: ambilSumber(), setuju_email: setuju }),
+    body: JSON.stringify({ nama, email, jenis, sumber: ambilSumber(), setuju_email: setuju }),
   });
   // 409 = email ini udah pernah daftar di tombol yang sama, anggap berhasil
   if (!res.ok && res.status !== 409) throw new Error(`Gagal nyimpen (${res.status})`);

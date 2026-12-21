@@ -3,6 +3,7 @@
 
 create table if not exists public.pendaftar (
   id           bigint generated always as identity primary key,
+  nama         text check (nama is null or char_length(nama) <= 60),
   email        text not null check (char_length(email) <= 254 and email ~* '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'),
   jenis        text not null check (jenis in ('pdf', 'waitlist')),
   sumber       text not null default 'langsung' check (char_length(sumber) <= 40),
@@ -21,7 +22,7 @@ create policy "pengunjung boleh daftar"
   with check (jenis in ('pdf', 'waitlist'));
 
 revoke all on public.pendaftar from anon, authenticated;
-grant insert (email, jenis, sumber, setuju_email) on public.pendaftar to anon;
+grant insert (nama, email, jenis, sumber, setuju_email) on public.pendaftar to anon;
 
 
 -- ====== CEK ANGKA (jalankan kapan aja di SQL Editor) ======
@@ -39,7 +40,7 @@ grant insert (email, jenis, sumber, setuju_email) on public.pendaftar to anon;
 --
 -- Ambil email yang boleh dikirimin kabar:
 --
---   select email, jenis, dibuat from public.pendaftar
+--   select nama, email, jenis, dibuat from public.pendaftar
 --   where setuju_email order by dibuat;
 --
 -- Hapus data orang yang minta dihapus:
