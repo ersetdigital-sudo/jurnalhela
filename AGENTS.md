@@ -10,7 +10,7 @@ A one-page landing site for **Jurnal Hela**, a free 39-page fillable PDF mood jo
 
 It is a **demand test**. Two calls to action, each counted separately:
 
-1. **Free PDF** (`jenis = "pdf"`): visitor enters email → gets the download button for `/Jurnal-Hela.pdf`.
+1. **Free PDF** (`jenis = "pdf"`): visitor enters email → gets a signed, 30-day download link (`/api/unduh?t=...`).
    The consent checkbox (OK to email PDF, tips and news) is required; the name field is required too.
 2. **Waitlist for the paid app version** (`jenis = "waitlist"`): email + required consent checkbox.
    The app is only planned; the owner builds it only if the waitlist reaches about **100 signups in a month**.
@@ -26,7 +26,8 @@ It is a **demand test**. Two calls to action, each counted separately:
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4 (`@tailwindcss/postcss`, tokens in `app/globals.css` `@theme`).
 - One tiny backend route, `app/api/daftar/route.ts`: the form posts there, it inserts into Supabase (anon key, RLS allows INSERT only)
-  and, only for a NEW row, sends the welcome email via Resend (`lib/emailSambutan.ts`). Needs `RESEND_API_KEY` (server-only, never `NEXT_PUBLIC_`)
+  and, only for a NEW row, sends the welcome email via Resend (`lib/emailSambutan.ts`). Also `app/api/unduh/route.ts` serves the PDF from the private bucket for valid tokens (`lib/unduh.ts`, HMAC with `UNDUH_SECRET`).
+  Server-only env vars (never `NEXT_PUBLIC_`): `RESEND_API_KEY`, `UNDUH_SECRET`, `SUPABASE_SERVICE_KEY` (sb_secret_...). Resend key (server-only, never `NEXT_PUBLIC_`)
   and optionally `EMAIL_DARI`. Sending domain `mail.jurnalhela.my.id` is verified in Resend; DNS lives in Cloudflare.
   Because of this route the static export (`npm run export`) no longer works; deploy on Vercel.
 - Font: Montserrat variable woff2, loaded with `next/font/local` (`app/fonts/`, OFL licence included).
@@ -48,7 +49,7 @@ components/
 lib/
   daftar.ts         simpanEmail(), ambilSumber() (?src / utm_source), modePratinjau flag
   warna.ts          the 6 mood colours and words, same as the PDF legend
-public/             logo PNGs (720x285, keep aspect ratio: always set only height + w-auto), PDF page previews (640x908), icons, Jurnal-Hela.pdf
+public/             logo PNGs (720x285, keep aspect ratio: always set only height + w-auto), PDF page previews (640x908), icons. The PDF is NOT in the repo (repo is public): it lives in the private Supabase Storage bucket `pdf`; local master copy is the git-ignored `Jurnal-Hela.pdf` in the project root
 supabase/setup.sql  table + RLS + count queries
 ```
 

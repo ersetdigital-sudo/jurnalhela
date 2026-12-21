@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { POLA_EMAIL } from "@/lib/daftar";
 import { emailSambutan } from "@/lib/emailSambutan";
+import { buatToken, unduhSiap } from "@/lib/unduh";
+import { URL_SITUS } from "@/lib/situs";
 
 // Simpan pendaftar ke Supabase lalu kirim email sambutan lewat Resend.
 // Email cuma dikirim kalau barisnya BARU (409 = sudah pernah daftar), jadi alamat yang sama
@@ -26,19 +28,21 @@ export async function POST(req: Request) {
   if (!nama || nama.length > 60 || !POLA_EMAIL.test(email) || email.length > 254 || !jenis || b.setuju !== true) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
-  if (!URL_SB || !KEY_SB) return NextResponse.json({ ok: false }, { status: 503 });
+  if (!URL_SB || !KEY_SB || !unduhSiap) return NextResponse.json({ ok: false }, { status: 503 });
+  // Link unduh PDF bertanda tangan (kedaluwarsa 30 hari). Dikasih juga ke yang daftar ulang.
+  const unduh = jenis === "pdf" ? `/api/unduh?t=${buatToken()}` : null;
 
   const sb = await fetch(`${URL_SB}/rest/v1/pendaftar`, {
     method: "POST",
     headers: { apikey: KEY_SB, "Content-Type": "application/json", Prefer: "return=minimal" },
     body: JSON.stringify({ nama, email, jenis, sumber, setuju_email: true }),
   });
-  if (sb.status === 409) return NextResponse.json({ ok: true, baru: false });
+  if (sb.status === 409) return NextResponse.json({ ok: true, baru: false, unduh });
   if (!sb.ok) return NextResponse.json({ ok: false }, { status: 502 });
 
   let terkirim = false;
   if (KEY_RESEND) {
-    const { subject, html } = emailSambutan(nama, jenis);
+    const { subject, html } = emailSambutan(nama, jenis, unduh ? `${URL_SITUS}${unduh}` : "");
     try {
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -52,5 +56,5 @@ export async function POST(req: Request) {
     }
   }
   // Pendaftaran tetap sukses walau email gagal terkirim.
-  return NextResponse.json({ ok: true, baru: true, terkirim });
+  return NextResponse.json({ ok: true, baru: true, terkirim, unduh });
 }

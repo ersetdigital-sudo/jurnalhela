@@ -6,7 +6,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const FONT = "Montserrat,Arial,Helvetica,sans-serif";
 
 /** Email sambutan Jurnal Hela. `nama` sudah divalidasi di server, tapi tetap di-escape. */
-export function emailSambutan(nama: string, jenis: Jenis): { subject: string; html: string } {
+export function emailSambutan(nama: string, jenis: Jenis, linkUnduh = ""): { subject: string; html: string } {
   const n = esc(nama);
   const pdf = jenis === "pdf";
   const subject = pdf ? `Jurnalmu udah siap, ${nama}` : `Kamu udah masuk daftar, ${nama}`;
@@ -15,7 +15,7 @@ export function emailSambutan(nama: string, jenis: Jenis): { subject: string; ht
     ? "Makasih udah ambil Jurnal Hela. Simpan PDF-nya di HP, terus isi pelan-pelan tiap malam. Cukup 2 menit: pilih satu warna perasaan, lengkapi satu kalimat, dan kasih satu hal kecil buat istirahat."
     : "Makasih udah daftar. Begitu versi aplikasi Jurnal Hela siap, kamu yang dikabarin duluan lewat email ini. Belum ada tanggal rilisnya, jadi sabar sebentar ya.";
   const tombol = pdf
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 24px;"><tr><td align="center" style="background:#cd6972;border-radius:999px;"><a href="${URL_SITUS}/Jurnal-Hela.pdf" style="display:inline-block;padding:15px 32px;font-family:${FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Download PDF</a></td></tr></table>
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 24px;"><tr><td align="center" style="background:#cd6972;border-radius:999px;"><a href="${esc(linkUnduh)}" style="display:inline-block;padding:15px 32px;font-family:${FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Download PDF</a></td></tr></table>
         <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#5a4d52;"><strong style="color:#2e2327;">Biar gampang diisi di HP:</strong> buka pakai Adobe Acrobat Reader (gratis) atau app Files di iPhone, terus ketuk kolomnya. Mau dicetak juga bisa, ukurannya A5.</p>`
     : "";
 

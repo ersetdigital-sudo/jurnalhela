@@ -16,6 +16,7 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
   const [nama, setNama] = useState("");
   const [email, setEmail] = useState("");
   const [setuju, setSetuju] = useState(false);
+  const [unduh, setUnduh] = useState<string | null>(null);
   const [status, setStatus] = useState<"diam" | "kirim" | "beres">("diam");
   const [salah, setSalah] = useState("");
   const mulai = useRef(0);
@@ -50,13 +51,9 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
     const bot = (madu.current?.value ?? "") !== "" || Date.now() - mulai.current < 2500;
     setStatus("kirim");
     try {
-      if (!bot) await simpanEmail(namaBersih, bersih, jenis, setuju);
+      if (!bot) setUnduh(await simpanEmail(namaBersih, bersih, jenis, setuju));
       setStatus("beres");
     } catch {
-      if (jenis === "pdf") {
-        setStatus("beres"); // PDF tetap dikasih walau gagal nyimpen
-        return;
-      }
       setStatus("diam");
       setSalah("Lagi gagal nyimpen, coba lagi sebentar ya.");
     }
@@ -80,7 +77,7 @@ export default function FormEmail({ jenis, idForm, tombol, teksSetuju, tema = "t
             <p className="text-lg font-bold">Jurnalmu udah siap</p>
             <p className="mt-1 text-sm text-tinta/60">Simpan di HP, terus isi pelan-pelan tiap malam.</p>
             <a
-              href="/Jurnal-Hela.pdf"
+              href={unduh ?? "#"}
               download
               className="mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-rose-500 px-7 font-bold text-white shadow-[0_10px_24px_-8px_rgba(205,105,114,0.7)] transition hover:bg-rose"
             >

@@ -22,10 +22,11 @@ export function ambilSumber(): string {
   return s || "langsung";
 }
 
-export async function simpanEmail(nama: string, email: string, jenis: Jenis, setuju: boolean): Promise<void> {
+/** Mengembalikan link unduh PDF bertanda tangan (jenis "pdf") dari server. */
+export async function simpanEmail(nama: string, email: string, jenis: Jenis, setuju: boolean): Promise<string | null> {
   if (modePratinjau) {
     await new Promise((r) => setTimeout(r, 500));
-    return;
+    return null;
   }
   // Lewat server sendiri (/api/daftar): dia yang nyimpan ke Supabase dan ngirim email sambutan.
   // Duplikat dibalas ok:true oleh server, jadi cukup cek res.ok.
@@ -35,4 +36,5 @@ export async function simpanEmail(nama: string, email: string, jenis: Jenis, set
     body: JSON.stringify({ nama, email, jenis, sumber: ambilSumber(), setuju }),
   });
   if (!res.ok) throw new Error(`Gagal nyimpen (${res.status})`);
+  return ((await res.json()) as { unduh?: string | null }).unduh ?? null;
 }
