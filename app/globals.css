@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@heroui/styles";
 
 @theme {
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
@@ -42,5 +43,3 @@ body { overflow-x: clip; background: var(--color-krem); color: var(--color-tinta
 }
 
 details > summary::-webkit-details-marker { display: none; }
-
-body:has(dialog[open]) { overflow: hidden; }
