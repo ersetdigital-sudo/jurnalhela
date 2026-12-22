@@ -19,7 +19,7 @@ export default function PopupDaftar() {
 
   return (
     <Modal.Backdrop isOpen={terbuka} onOpenChange={setTerbuka} variant="blur">
-      <Modal.Container placement="center" size="sm">
+      <Modal.Container placement="center" size="sm" scroll="outside">
         <Modal.Dialog className="rounded-[32px] bg-krem p-5 sm:p-7">
           <Modal.Header className="pr-10">
             <Modal.Heading className="text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-tinta">
@@ -27,7 +27,7 @@ export default function PopupDaftar() {
             </Modal.Heading>
             <p className="mt-2 text-[15px] leading-relaxed text-tinta/65">Tulis nama dan emailmu, tombol download-nya langsung muncul.</p>
           </Modal.Header>
-          <Modal.Body className="mt-5">
+          <Modal.Body className="mt-5 overflow-visible p-0">
             <FormEmail
               jenis="pdf"
               idForm="email-pdf"
