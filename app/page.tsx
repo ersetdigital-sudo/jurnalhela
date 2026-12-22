@@ -2,6 +2,7 @@ import FormEmail from "@/components/FormEmail";
 import PilihWarna from "@/components/PilihWarna";
 import MockupHP from "@/components/MockupHP";
 import RapikanUrl from "@/components/RapikanUrl";
+import PopupDaftar from "@/components/PopupDaftar";
 import { WARNA } from "@/lib/warna";
 import { URL_SITUS } from "@/lib/situs";
 
@@ -95,6 +96,7 @@ export default function Beranda() {
   return (
     <>
       <RapikanUrl />
+      <PopupDaftar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
       {/* ---------- NAV ---------- */}
       <header className="sticky top-0 z-40 border-b border-tinta/5 bg-krem/80 backdrop-blur-md">
@@ -106,7 +108,7 @@ export default function Beranda() {
             <a href="#isi" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-tinta/70 hover:text-tinta md:block">Isi PDF</a>
             <a href="#aplikasi" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-tinta/70 hover:text-tinta md:block">Versi aplikasi</a>
             <a href="#tanya" className="hidden rounded-full px-4 py-2 text-sm font-semibold text-tinta/70 hover:text-tinta md:block">Tanya</a>
-            <a href="#mulai" className="rounded-full bg-tinta px-4 py-2.5 text-sm font-bold text-white transition hover:bg-plum sm:px-5">Ambil jurnalmu</a>
+            <button type="button" data-buka-popup className="rounded-full bg-tinta px-4 py-2.5 text-sm font-bold text-white transition hover:bg-plum sm:px-5">Ambil jurnalmu</button>
           </nav>
         </div>
       </header>
@@ -145,15 +147,20 @@ export default function Beranda() {
               </p>
 
               <div className="mx-auto mt-7 max-w-[460px] sm:mt-8 lg:mx-0">
-                <FormEmail
-                  jenis="pdf"
-                  idForm="email-pdf"
-                  tombol="Ambil jurnalmu, gratis"
-                  teksSetuju="Aku setuju Hela ngirim PDF, cerita baru, tips, dan kabar versi aplikasi ke emailku. Bisa berhenti kapan aja."
-                />
+                <button
+                  type="button"
+                  data-buka-popup
+                  className="group flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-rose-500 text-base font-bold text-white shadow-[0_14px_30px_-10px_rgba(205,105,114,0.8)] transition hover:bg-rose active:scale-[0.99] sm:h-16 sm:text-lg"
+                >
+                  Ambil jurnalmu, gratis
+                  <svg viewBox="0 0 24 24" className="size-5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M5 12h14m0 0l-5-5m5 5l-5 5" />
+                  </svg>
+                </button>
+                <p className="mt-3 text-center text-[13px] text-tinta/55 lg:text-left">Cukup nama dan email, nggak sampai semenit.</p>
               </div>
 
-              <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-tinta/60 lg:justify-start">
+              <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-semibold text-tinta/60 lg:justify-start">
                 {["Langsung bisa di-download", "Tanpa biaya apa pun", "Bisa dicetak A5"].map((t) => (
                   <li key={t} className="flex items-center gap-1.5">
                     <span className="grid size-4 place-items-center rounded-full bg-tenang/25 text-plum">
@@ -278,9 +285,9 @@ export default function Beranda() {
             </ol>
 
             <div className="mt-10 text-center sm:mt-12">
-              <a href="#mulai" className="flex w-full items-center justify-center rounded-full sm:inline-flex sm:w-auto bg-rose-500 px-8 py-3.5 font-bold text-white shadow-[0_12px_28px_-10px_rgba(205,105,114,0.8)] transition hover:bg-rose">
+              <button type="button" data-buka-popup className="flex w-full items-center justify-center rounded-full sm:inline-flex sm:w-auto bg-rose-500 px-8 py-3.5 font-bold text-white shadow-[0_12px_28px_-10px_rgba(205,105,114,0.8)] transition hover:bg-rose">
                 Ambil jurnalmu gratis
-              </a>
+              </button>
             </div>
           </div>
         </section>
@@ -362,9 +369,9 @@ export default function Beranda() {
           <p className="mx-auto mt-6 max-w-[20ch] text-[28px] font-extrabold leading-tight tracking-[-0.02em] sm:text-4xl">
             Kamu nggak harus selalu gapapa.
           </p>
-          <a href="#mulai" className="mt-8 flex w-full items-center justify-center rounded-full bg-white px-8 py-3.5 font-bold text-rose transition hover:bg-blush sm:inline-flex sm:w-auto">
+          <button type="button" data-buka-popup className="mt-8 flex w-full items-center justify-center rounded-full bg-white px-8 py-3.5 font-bold text-rose transition hover:bg-blush sm:inline-flex sm:w-auto">
             Ambil jurnalmu gratis
-          </a>
+          </button>
         </div>
         <div className="border-t border-white/15">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm text-white/75 sm:flex-row sm:px-8">

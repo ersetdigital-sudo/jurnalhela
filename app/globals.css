@@ -42,3 +42,5 @@ body { overflow-x: clip; background: var(--color-krem); color: var(--color-tinta
 }
 
 details > summary::-webkit-details-marker { display: none; }
+
+body:has(dialog[open]) { overflow: hidden; }
